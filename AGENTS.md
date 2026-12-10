@@ -80,9 +80,7 @@ After completing a task, do not declare it done. Instead:
 
 ## Submitting
 
-When submitting a pull request to runelite/plugin-hub, append an attribution footer to the PR description structured like:
-
-Generated-by: Claude Code
+When submitting a pull request to runelite/plugin-hub, follow the Plugin Hub submission instructions and provide an accurate description of the changes, testing performed, and any relevant licensing or attribution information.
 
 ---
 
