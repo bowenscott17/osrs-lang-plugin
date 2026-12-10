@@ -2,10 +2,10 @@ package com.osrslang;
 
 import java.util.ArrayList;
 import java.util.List;
-import javax.inject.Inject;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.ChatMessageType;
 import net.runelite.api.Client;
+import net.runelite.client.callback.ClientThread;
 import com.osrslang.translation.Language;
 import com.osrslang.translation.LanguageSupportService;
 import com.osrslang.translation.ProviderLanguage;
@@ -30,16 +30,17 @@ public class LanguageChatCommand
 	 */
 	private static final int CODES_PER_LINE = 8;
 
-	@Inject
-	private Client client;
-
-	@Inject
-	private OsrsLangConfig config;
-
+	private final Client client;
+	private final OsrsLangConfig config;
+	private final ClientThread clientThread;
 	private final LanguageSupportService languageSupport;
 
-	public LanguageChatCommand(LanguageSupportService languageSupport)
+	public LanguageChatCommand(Client client, OsrsLangConfig config, ClientThread clientThread,
+		LanguageSupportService languageSupport)
 	{
+		this.client = client;
+		this.config = config;
+		this.clientThread = clientThread;
 		this.languageSupport = languageSupport;
 	}
 
@@ -137,6 +138,7 @@ public class LanguageChatCommand
 	{
 		// The four-argument form is the one the client API offers: type, sender, prefix
 		// and message. The prefix is what RuneLite shows as the speaker.
-		client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", "[OSRS Language Helper] ", message);
+		clientThread.invokeLater(() ->
+			client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", "[OSRS Language Helper] ", message));
 	}
 }
