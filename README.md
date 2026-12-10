@@ -49,7 +49,7 @@ pip install libretranslate
 Start LibreTranslate:
 
 ```bash
-libretranslate --host 127.0.0.1 --port 5001
+libretranslate --host 127.0.0.1 --port 5000
 ```
 
 Keep this running while playing RuneScape.
@@ -63,7 +63,7 @@ Choose your target language in the plugin settings and configure the local Libre
 The default local address is:
 
 ```text
-http://127.0.0.1:5001
+http://127.0.0.1:5000
 ```
 
 Make sure the corresponding language models are installed in LibreTranslate.
